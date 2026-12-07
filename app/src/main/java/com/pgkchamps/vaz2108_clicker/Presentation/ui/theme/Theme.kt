@@ -1,34 +1,58 @@
 package com.pgkchamps.vaz2108_clicker.Presentation.ui.theme
 
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Botton,          // цвет кнопок ("Вход", "Магазин", "Купить")
-    onPrimary = Color.White,   // белый текст на кнопках
-    background = BackGround,   // общий тёмный фон экранов
-    surface = BackGround,      // фон шторки и поверхностей
-    onSurfaceVariant = SecondText // цвет второстепенного текста
+    primary = DarkButton,
+    onPrimary = Color.White,
+    background = DarkBackGround,
+    onBackground = Color.White,
+    surface = DarkBackGround,
+    onSurface = Color.White,
+    surfaceVariant = DarkCard,
+    onSurfaceVariant = DarkSecondText
 )
+
+private val LightColorScheme = lightColorScheme(
+    primary = LightButton,
+    onPrimary = Color.White,
+    background = LightBackGround,
+    onBackground = Color(0xFF1D1D25),
+    surface = LightBackGround,
+    onSurface = Color(0xFF1D1D25),
+    surfaceVariant = Color(0xFFE6E4F0),
+    onSurfaceVariant = LightSecondText
+)
+
+val LocalAppColors = staticCompositionLocalOf { DarkAppColors }
+
+object AppTheme {
+    val colors: AppColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalAppColors.current
+}
+
 @Composable
 fun Vaz2108_ClickerTheme(
-    darkTheme: Boolean = true, // всегда тёмная тема
-    dynamicColor: Boolean = false, // отключаем системную перекраску
+    darkTheme: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = DarkColorScheme
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val appColors = if (darkTheme) DarkAppColors else LightAppColors
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    CompositionLocalProvider(LocalAppColors provides appColors) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

@@ -10,11 +10,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.pgkchamps.vaz2108_clicker"
+        applicationId = "com.pgkchamps.VAZ_2108"
         minSdk = 34
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
